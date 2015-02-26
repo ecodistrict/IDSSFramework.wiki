@@ -18,11 +18,11 @@ payload = imb.encode_string(message)
 models.signal_event(imb.ekNormalEvent, payload)
 ```
 
-### Note on id strings
+### Valid id strings
 
-In almost every message, there is one or more identity strings (`id`, `moduleId`, etc). These should in all cases be (valid CSS2 identifiers)[http://www.w3.org/TR/CSS21/grammar.html#scanner] AND (valid HTML4 identifiers)[http://www.w3.org/TR/CSS21/grammar.html#scanner], because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
+In almost every message, there is one or more identity strings (`id`, `moduleId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
 
-In conclusion, id strings should start with a lowercase letter `[a-z]` and may be followed by any number of letters, digits `[0-9]`, hyphens `-` and  underscores `_`. In other words, they should match the regex `[a-z][a-z0-9-_]*`.
+In conclusion, id strings should start with a lowercase letter `[a-z]` and may be followed by any number of letters, digits `[0-9]`, hyphens `-` and  underscores `_`. In other words, they should match the regex `^[a-z0-9-_]*$`
 
 * **Do**: `foo`, `foo-bar-123`, `baz__33`
 * **Don't**: `FooBar`, `foo bar`, `_baz`, `123`.
@@ -44,32 +44,54 @@ In response to the `getModels` request, all connected modules are expected to te
 {
   "method": "getModels",
   "type": "response",
-  "id": "FooBar-CheeseModel-v1.0",
+  "id": "foo-bar_cheese-model-v1-0",
   "name": "Cheese Model",
   "description": "A model to assess cheese quality.",
   "kpiList": [
     "cheese-taste-kpi",
-    "cheese-density-kpi"
+    "cheese-price-kpi"
   ]
 }
 ```
 
 Some notes:
-* `id` is the identity of the module in the IDSS Framework. It should be unique.
+* `id` is the identity of the module in the IDSS Framework. It should be unique and should be a [valid id string](#valid-id-strings).
 * `name` and `description` are shown to end users.
-* `kpiList` is a list of aliases (ids) for the KPIs the module can compute.
+* `kpiList` is a list of KPIs the module can compute.
 
 ### `selectModel` request
-Sent by the dashboard when the end user picks a model to compute a KPI.
+Sent by the dashboard when the end user picks a model to compute a KPI. First an example:
+
+```json
+{
+  "type": "request",
+  "method": "selectModel",
+  "moduleId": "foo-bar_cheese-model-v1-0",
+  "variantId": "503f191e8fcc19729de860ea",
+  "kpi": "cheese-price-kpi"
+}
+```
+
+Notes:
+* `moduleId` is the id previously stated as `id` in the `getModels` response.
+* `inputs` is an [input specification](link), stating what inputs are needed to compute the KPI.
+* `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
 ### `selectModel` response
 Sent by a module to inform the dashboard what inputs are needed to compute the KPI.
+
+Notes:
+* `moduleId` is the id previously stated as `id` in the `getModels` response.
+* `inputs` is an [input specification](link), stating what inputs are needed to compute the KPI.
+* `variantId` is the same string received in the `selectModel` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
+
+Example:
 
 ```json
 {
   "method": "selectModel",
   "type": "response",
-  "moduleId": "FooBar-CheeseModel-v1.0",
+  "moduleId": "foo-bar_cheese-model-v1-0",
   "kpiAlias": "cheese-price-kpi",
   "variantId": "503f191e8fcc19729de860ea",
   "inputs": [
@@ -83,6 +105,8 @@ Sent by a module to inform the dashboard what inputs are needed to compute the K
     {
       "id": "cheese-type",
       "label": "Cheese type",
+      "type": "select",
+      "value": "edammer",
       "options": [
         {
           "id": "alp-kase",
@@ -96,9 +120,7 @@ Sent by a module to inform the dashboard what inputs are needed to compute the K
           "id": "brie",
           "label": "Brie"
         }
-      ],
-      "type": "select",
-      "value": "edammer"
+      ]
     }
   ]
 }
