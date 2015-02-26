@@ -55,9 +55,9 @@ In response to the `getModels` request, all connected modules are expected to te
 ```
 
 Some notes:
-* `id` is the identity of the module in the IDSS Framework. It should be unique and should be a [valid id string](#valid-id-strings).
+* `id` is the identity of the module in the IDSS Framework. It must be unique and must be a [valid id string](#valid-id-strings).
 * `name` and `description` are shown to end users.
-* `kpiList` is a list of KPIs the module can compute.
+* `kpiList` is a list of KPIs the module can compute. It must be a list even if the module only computes one KPI. In other words, **do this**: `"kpiList": ["cheese-price-kpi"]` and **don't do** `"kpiList": "cheese-price-kpi"`
 
 ### `selectModel` request
 Sent by the dashboard when the end user picks a model to compute a KPI. First an example:
@@ -81,7 +81,6 @@ Notes:
 Sent by a module to inform the dashboard what inputs are needed to compute the KPI.
 
 Notes:
-* `moduleId` is the id previously stated as `id` in the `getModels` response.
 * `inputs` is an [input specification](link), stating what inputs are needed to compute the KPI.
 * `variantId` is the same string received in the `selectModel` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
