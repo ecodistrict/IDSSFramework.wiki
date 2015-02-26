@@ -20,7 +20,7 @@ models.signal_event(imb.ekNormalEvent, payload)
 
 ### Valid id strings
 
-In almost every message, there is one or more identity strings (`id`, `moduleId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
+In almost every message, there is one or more identity strings (`id`, `moduleId`, `kpiId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
 
 In conclusion, id strings should start with a lowercase letter `[a-z]` and may be followed by any number of letters, digits `[0-9]`, hyphens `-` and  underscores `_`. In other words, they should match the regex `^[a-z0-9-_]*$`
 
@@ -44,7 +44,7 @@ In response to the `getModels` request, all connected modules are expected to te
 {
   "method": "getModels",
   "type": "response",
-  "id": "foo-bar_cheese-model-v1-0",
+  "moduleId": "foo-bar_cheese-model-v1-0",
   "name": "Cheese Model",
   "description": "A model to assess cheese quality.",
   "kpiList": [
@@ -57,7 +57,8 @@ In response to the `getModels` request, all connected modules are expected to te
 Some notes:
 * `id` is the identity of the module in the IDSS Framework. It must be unique and must be a [valid id string](#valid-id-strings).
 * `name` and `description` are shown to end users.
-* `kpiList` is a list of KPIs the module can compute. It must be a list even if the module only computes one KPI. In other words, **do this**: `"kpiList": ["cheese-price-kpi"]` and **don't do** `"kpiList": "cheese-price-kpi"`
+* `kpiList` is a list of ids of KPIs the module can compute. It must be a list even if the module only computes one KPI. In other words, **do this**: `"kpiList": ["cheese-price-kpi"]` and **don't do** `"kpiList": "cheese-price-kpi"`.
+* Another note on `kpiList`: The items in the list are ids, so they must be [valid id strings](#valid-id-strings).
 
 ### `selectModel` request
 Sent by the dashboard when the end user picks a model to compute a KPI. First an example:
@@ -68,12 +69,12 @@ Sent by the dashboard when the end user picks a model to compute a KPI. First an
   "method": "selectModel",
   "moduleId": "foo-bar_cheese-model-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "kpi": "cheese-price-kpi"
+  "kpiId": "cheese-price-kpi"
 }
 ```
 
 Notes:
-* `moduleId` is the id previously stated as `id` in the `getModels` response.
+* `moduleId` is the id previously stated as `id` in the `getModels` response. Only the module with that id is expected to respond.
 * `inputs` is an [input specification](link), stating what inputs are needed to compute the KPI.
 * `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
@@ -81,6 +82,7 @@ Notes:
 Sent by a module to inform the dashboard what inputs are needed to compute the KPI.
 
 Notes:
+* `moduleId` indicates which module is selected. Only that model should respond to the request, of course.
 * `inputs` is an [input specification](link), stating what inputs are needed to compute the KPI.
 * `variantId` is the same string received in the `selectModel` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
@@ -91,7 +93,7 @@ Example:
   "method": "selectModel",
   "type": "response",
   "moduleId": "foo-bar_cheese-model-v1-0",
-  "kpiAlias": "cheese-price-kpi",
+  "kpiId": "cheese-price-kpi",
   "variantId": "503f191e8fcc19729de860ea",
   "inputs": [
     {
@@ -124,3 +126,19 @@ Example:
   ]
 }
 ```
+
+### `startModel` request
+Sent by the dashboard to ask a module to start calculating some KPI.
+
+Example:
+```json
+{
+  "type": "request",
+  "method": "startModel",
+  "moduleId": "foo-bar_cheese-model-v1-0",
+  "variantId": "503f191e8fcc19729de860ea",
+  "kpiId": "cheese-price-kpi",
+  "inputs": 
+}
+```
+        
