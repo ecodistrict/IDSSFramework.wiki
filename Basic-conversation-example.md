@@ -1,7 +1,9 @@
 ## This is a full example of conversation between a module and the dashboard
 
+Calculation modules and the dashboard communicate by sending JSON encoded messages back and forth on an IMB hub. This page goes through a basic example which should be enough to get you started.
+
 You may also be interested in
-* [[How to send messages]]
+* [[How to send messages]] (IMB hub, IMB federation, clients, encoding the message)
 * [The full specification of message types](Messaging-reference)
 * [[Input specifications]]
 
