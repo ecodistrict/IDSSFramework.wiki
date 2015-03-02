@@ -9,12 +9,14 @@ Easy as pie!
 ## Messaging protocol
 Here is a brief description of the messages sent between the dashboard and the modules.
 
-All the following commands are IMB events of the kind `ekNormalEvent`. The payload is in each case a JSON string. (See http://json.org/). To be perfectly explicit, here is a simple example using the [Python IMB client](https://github.com/ecodistrict/pyimb/):
+### How to send messages through the IMB hub
+By default, messages are sent as IMB events of the kind `ekNormalEvent`. The payload is in each case a JSON string. (See http://json.org/). To be perfectly explicit, here is a simple example using the [Python IMB client](https://github.com/ecodistrict/pyimb/):
 
 ```python
+# python3 (strings are unicode objects!)
 models = imb_client.publish('models')
-message = '{"type": "request", "method": "getModels"}'
-payload = imb.encode_string(message)
+message = '{"type": "request", "method": "getModels"}' 
+payload = imb.encode_string(message) # Prepend string length and UTF-8 encode JSON string
 models.signal_event(imb.ekNormalEvent, payload)
 ```
 
@@ -69,7 +71,7 @@ Sent by the dashboard when the end user picks a model to compute a KPI. First an
   "method": "selectModel",
   "moduleId": "foo-bar_cheese-model-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "kpiId": "cheese-price-kpi"
+  "kpiId": "cheese-taste-kpi"
 }
 ```
 
@@ -94,32 +96,32 @@ Example:
   "method": "selectModel",
   "type": "response",
   "moduleId": "foo-bar_cheese-model-v1-0",
-  "kpiId": "cheese-price-kpi",
+  "kpiId": "cheese-taste-kpi",
   "variantId": "503f191e8fcc19729de860ea",
   "inputSpecification": [
     {
-      "key": "mass",
-      "label": "Weight",
+      "key": "age",
+      "label": "Age",
       "min": 0,
       "type": "number",
-      "unit": "kg"
+      "unit": "years"
     },
     {
       "key": "cheese-type",
       "label": "Cheese type",
       "type": "select",
-      "value": "edammer",
+      "value": "brie-cheese",
       "options": [
         {
-          "value": "alp-kase",
+          "value": "alp-cheese",
           "label": "Alpk\u00e4se"
         },
         {
-          "value": "edammer",
+          "value": "edam-cheese",
           "label": "Edammer"
         },
         {
-          "value": "brie",
+          "value": "brie-cheese",
           "label": "Brie"
         }
       ]
@@ -142,10 +144,10 @@ Example:
   "method": "startModel",
   "moduleId": "foo-bar_cheese-model-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "kpiId": "cheese-price-kpi",
+  "kpiId": "cheese-taste-kpi",
   "inputData": {
     "cheese-type": "alp-kase",
-    "mass": 2.718
+    "age": 2.718
   }
 }
 ```
@@ -164,7 +166,7 @@ Example:
   "method": "startModel",
   "moduleId": "foo-bar_cheese-model-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "kpiId": "cheese-price-kpi",
+  "kpiId": "cheese-taste-kpi",
   "status": "processing"
 }
 ```
@@ -172,9 +174,24 @@ Example:
 ### `modelResult` message
 This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModel` response with `success` status and one or more `modelResult` messages.
 
+Notes:
+* The `outputs` variable is always a list. In the example below it only contains a value for the requested KPI, but we can imagine applications where we want to send along auxiliary information, such as additional facts and figures, charts, geographical data, etc. The set of allowed outputs can (and probably will) be expanded in response to requirements of coming modules.
+
 Example:
 ```json
 {
-  "coming": "soon"
+  "method": "modelResult",
+  "type": "result",
+  "moduleId": "foo-bar_cheese-model-v1-0",
+  "variantId": "503f191e8fcc19729de860ea",
+  "kpiId": "cheese-taste-kpi",
+  "outputs": [
+    {
+      "type": "kpi",
+      "value": 42,
+      "info": "Cheese tastiness",
+      "unit": "ICQU (International Cheese Quality Units)"
+    }
+  ]
 }
 ```
