@@ -55,7 +55,7 @@ In response to the `getModels` request, all connected modules are expected to te
 ```
 
 Some notes:
-* `id` is the identity of the module in the IDSS Framework. It must be unique and must be a [valid id string](#valid-id-strings).
+* `moduleId` is the identity of the module in the IDSS Framework. It must be unique and must be a [valid id string](#valid-id-strings).
 * `name` and `description` are shown to end users.
 * `kpiList` is a list of ids of KPIs the module can compute. It must be a list even if the module only computes one KPI. In other words, **do this**: `"kpiList": ["cheese-price-kpi"]` and **don't do** `"kpiList": "cheese-price-kpi"`.
 * Another note on `kpiList`: The items in the list are ids, so they must be [valid id strings](#valid-id-strings).
