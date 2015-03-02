@@ -3,7 +3,7 @@
 Calculation modules and the dashboard communicate by sending JSON encoded messages back and forth on an IMB hub. This page goes through a basic example which should be enough to get you started.
 
 You may also be interested in
-* [[How to send messages]] (IMB hub, IMB federation, clients, encoding the message)
+* [[How to send messages]] (IMB topics: federation, events, clients. Encoding of messages.)
 * [The full specification of message types](Messaging-reference)
 * [[Input specifications]]
 
