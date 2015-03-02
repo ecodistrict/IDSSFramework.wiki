@@ -118,7 +118,7 @@ Example:
 }
 ```
 
-Example of returned data:
+Example of returned data (if this were the only input in the input specification)
 ```json
 {
   "important-questions": {
@@ -163,7 +163,7 @@ Example:
 }
 ```
 
-Example of returned data:
+Example of returned data (if this were the only input in the input specification):
 ```json
 {
   "list-of-people": [
