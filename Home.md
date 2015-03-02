@@ -74,6 +74,7 @@ Sent by the dashboard when the end user picks a model to compute a KPI. First an
 ```
 
 Notes:
+* `kpiId` is the id of the KPI to compute (surprise). Note that it's in singular: One model may be selected to compute several different KPIs, but in any case the dashboard sends `selectModel` request for each KPI.
 * `moduleId` is the id previously stated as `id` in the `getModels` response. Only the module with that id is expected to respond.
 * `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
@@ -83,6 +84,7 @@ Sent by a module to inform the dashboard what inputs are needed to compute the K
 Notes:
 * `moduleId` indicates which module is selected. Only that model should respond to the request, of course.
 * `inputSpecification` is an [input specification](link), stating what inputs are needed to compute the KPI.
+* Note again that `kpiId` is in singular. A `selectModel` request/response is for one KPI only, and the module may of course return a different `inputSpecification` for each KPI it delivers.
 * `variantId` is the same string received in the `selectModel` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
 Example:
@@ -129,6 +131,10 @@ Example:
 ### `startModel` request
 Sent by the dashboard to ask a module to start calculating some KPI.
 
+Notes:
+* The structure of the `inputData` variable is defined by the `inputSpecification`. See the [`selectModel` response example](#selectmodel-response) above, or [read all the details about `inputSpecification` and `inputData` here](link).
+* The other items in this request are identical to the [`selectModel` request example above](#selectmodel-request).
+
 Example:
 ```json
 {
@@ -143,4 +149,5 @@ Example:
   }
 }
 ```
-        
+
+### `startModel` response
