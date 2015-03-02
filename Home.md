@@ -151,3 +151,30 @@ Example:
 ```
 
 ### `startModel` response
+Sent by a module to inform the dashboard of its status after a `startModel` request. Several responses may be sent to the same request. So far we have defined two statuses:
+* `processing`, sent immediately to acknowledge the `startModel` request and say "I'm working on it", and
+* `success`, sent when the KPI calculation has been successfully finished.
+
+(TODO: Review statuses and consider adding a `failed` status or similar.)
+
+Example:
+```json
+{
+  "type": "response",
+  "method": "startModel",
+  "moduleId": "foo-bar_cheese-model-v1-0",
+  "variantId": "503f191e8fcc19729de860ea",
+  "kpiId": "cheese-price-kpi",
+  "status": "processing"
+}
+```
+
+### `modelResult` message
+This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModel` response with `success` status and one or more `modelResult` messages.
+
+Example:
+```json
+{
+  "coming": "soon"
+}
+```
