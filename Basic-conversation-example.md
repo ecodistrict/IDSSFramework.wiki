@@ -1,4 +1,4 @@
-## This is a full example of conversation between an module and the dashboard
+## This is a full example of conversation between a module and the dashboard
 
 You may also be interested in
 * [[How to send messages]]
