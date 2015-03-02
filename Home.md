@@ -1,11 +1,3 @@
-## Event names: `models` and `dashboard`
-We have so far defined two events, `models` and `dashboard`.
-
-* The dashboard sends things to models on the `models` event, so models must subscribe to it.
-* Models sends things to the dashboard on the `dashboard` event, so the dashboard must subscribe to that.
-
-Easy as pie!
-
 ## Messaging protocol
 Here is a brief description of the messages sent between the dashboard and the modules.
 
