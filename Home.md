@@ -175,7 +175,8 @@ Example:
 This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModel` response with `success` status and one or more `modelResult` messages.
 
 Notes:
-* The `outputs` variable is always a list. In the example below it only contains a value for the requested KPI, but we can imagine applications where we want to send along auxiliary information, such as additional facts and figures, charts, geographical data, etc. The set of allowed outputs can (and probably will) be expanded in response to requirements of coming modules.
+* The `outputs` variable is always a list, even if there is only one item to output.
+* In the example below the `outputs` list only contains a value for the requested KPI, but we can imagine applications where we want to send along auxiliary information, such as additional facts and figures, charts, geographical data, etc. The set of allowed outputs can (and probably will) be expanded in response to requirements of coming modules.
 
 Example:
 ```json
