@@ -9,8 +9,8 @@ The dashboard and the models need to use an IMB client. There are clients availa
 Connecting to the IMB hub, use the federation `ecodistrict`. What this does is simply to prepend `ecodistrict.` to all the event names used. Using the Python client, a model implementation should do something like this:
 
 ```python
-client = imb.Client(host, port, owner_id, owner_name, federation='ecodistrict')
-models = client.subscribe('models') # listen to 'ecodistrict.models'
+c = imb.Client(host, port, owner_id, owner_name, federation='ecodistrict')
+m = c.subscribe('models') # listen to 'ecodistrict.models'
 ```
 
 ## Event names: `models` and `dashboard`
