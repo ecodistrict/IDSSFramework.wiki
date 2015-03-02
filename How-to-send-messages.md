@@ -1,4 +1,27 @@
-### How to send messages through the IMB hub
+Messages are sent between models and the dashboard through an IMB hub. See e.g. [ECODISTR-ICT D4.234](http://ecodistr-ict.eu/wp-content/uploads/2014/06/ECODISTR-ICT-D4-234-IDSS-Technical-Design-+-GUI-+-KPIs.pdf) for an introduction.
+
+## IMB clients
+The dashboard and the models need to use an IMB client. There are clients available in C++, C#, Delphi, Java, Node.js, and Python 3.
+
+* Python [IMB client source code](https://github.com/ecodistrict/pyimb/) and the [documentation](http://pyimb.readthedocs.org/en/latest/) may be useful resources if you want to understand the inner workings.
+
+## Federation
+Connecting to the IMB hub, use the federation `ecodistrict`. What this does is simply to prepend `ecodistrict.` to all the event names used. Using the Python client, a model implementation should do something like this:
+
+```python
+c = imb.Client(host, port, owner_id, owner_name, federation='ecodistrict')
+e = c.subscribe('models') # listen to 'ecodistrict.models'
+```
+
+## Event names: `models` and `dashboard`
+We have so far defined two events, `models` and `dashboard`.
+
+* The dashboard sends things to models on the `models` event, so models must subscribe to it.
+* Models sends things to the dashboard on the `dashboard` event, so the dashboard must subscribe to that.
+
+Easy as pie!
+
+## How to send messages through the IMB hub
 By default, messages are sent as IMB events of the kind `ekNormalEvent`. The payload is in each case a JSON string. (See http://json.org/). To be perfectly explicit, here is a simple example using the [Python IMB client](https://github.com/ecodistrict/pyimb/):
 
 ```python
