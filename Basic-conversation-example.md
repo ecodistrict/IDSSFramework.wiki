@@ -54,7 +54,7 @@ Sent by the dashboard when the end user picks a model to compute a KPI. First an
 ```
 
 Notes:
-* `kpiId` is the id of the KPI to compute (surprise). Note that it's in singular: One model may be selected to compute several different KPIs, but in any case the dashboard sends `selectModel` request for each KPI.
+* `kpiId` is the id of the KPI to compute (surprise). Note that it's in singular: If one model is selected to compute several different KPIs, the dashboard sends a separate `selectModel` request for each KPI.
 * `moduleId` is the id previously stated in the `getModels` response. Only the module with that moduleId is expected to respond.
 * `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
