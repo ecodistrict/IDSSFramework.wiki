@@ -40,7 +40,7 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 
 
 ### Select input
-Renders as a drop-down list (HTML `<select>` tag).
+Renders as a drop-down list (HTML `<select>` tag). The value sent back to the module will be the `key` string of the selected option.
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
@@ -73,7 +73,6 @@ Example:
   ]
 }
 ```
-
 
 ### Checkbox input
 | Name | Allowed value(s) | Required | Notes |
