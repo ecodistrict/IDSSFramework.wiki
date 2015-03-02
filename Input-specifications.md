@@ -44,7 +44,7 @@ Renders as a drop-down list (HTML `<select>` tag).
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"checkbox"` | **yes** |
+| `type` | `"select"` | **yes** |
 | `key` | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
 | `label` | [string](#json-literals) | **yes** |
 | `options` | list of objects with required properties `key` and `label`, both strings | **yes** | `key` should be a string and unique to the input
@@ -83,3 +83,71 @@ Example:
 | `label` | [string](#json-literals) | **yes** |
 | `value` | [boolean](#json-literals), `null` | no | Checked? Default: `False`.|
 
+## Non-atomic inputs
+
+The non-atomic input types may contain other inputs.
+
+### Input group
+An ordered, labeled list of inputs. This is typically used to structure the inputs more clearly.
+
+| Name | Allowed value(s) | Required | Notes |
+| ---- | ---------------- | :------: | ----- |
+| `type` | `"inputGroup"` | **yes** |
+| `key` | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
+| `label` | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| `inputs` | list of inputs, atomic or non-atomic | **yes** |
+
+Example:
+```json
+{
+  "key": "important-questions",
+  "type": "inputGroup",
+  "label": "Two important questions",
+  "inputs": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": "Your name"
+    },
+    {
+      "value": 42,
+      "key": "shoe-size",
+      "type": "number",
+      "label": "Your shoe size"
+    }
+  ]
+}
+```
+
+### Input list
+The input list is used when you want to allow an arbitrary number of identically structured inputs, for example letting the end user specify a list of similar objects. The list is empty at the outset, and the end user can then add items to the list.
+
+| Name | Allowed value(s) | Required | Notes |
+| ---- | ---------------- | :------: | ----- |
+| `type` | `"list"` | **yes** |
+| `key` | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
+| `label` | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| `inputs` | list of inputs, atomic or non-atomic | **yes** |
+
+Example:
+
+```json
+{
+  "key": "list-of-people",
+  "type": "inputGroup",
+  "label": "Add people and their shoe sizes",
+  "inputs": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": "Name"
+    },
+    {
+      "value": 42,
+      "key": "shoe-size",
+      "type": "number",
+      "label": "Shoe size"
+    }
+  ]
+}
+```
