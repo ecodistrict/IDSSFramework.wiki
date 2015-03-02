@@ -1,12 +1,10 @@
-## Messaging protocol
-Here is a brief description of the messages sent between the dashboard and the modules.
+## Getting started
 
-### Valid id strings
+* Learn [how to send messages](How-to-send-messages) between modules and the dashboard.
+* Read a [full example of conversation between the dashboard and a module](Basic-conversation-example).
 
-In almost every message, there is one or more identity strings (`moduleId`, `kpiId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
+## All the details
 
-In conclusion, id strings should start with a lowercase letter `[a-z]` and may be followed by any number of letters, digits `[0-9]`, hyphens `-` and  underscores `_`. In other words, they should match the regex `^[a-z][a-z0-9-_]*$`.
-
-* **Do**: `foo`, `foo-bar-123`, `baz__33`.
-* **Don't**: `FooBar`, `foo bar`, `_baz`, `123`.
+* Learn how to write [input specifications](Input-specifications).
+* Read the [messaging reference](Messaging-reference).
 
