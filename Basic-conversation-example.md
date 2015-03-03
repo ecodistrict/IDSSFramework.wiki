@@ -135,8 +135,6 @@ Sent by a module to inform the dashboard of its status after a `startModel` requ
 * `processing`, sent immediately to acknowledge the `startModel` request and say "I'm working on it", and
 * `success`, sent when the KPI calculation has been successfully finished.
 
-(TODO: Review statuses and consider adding a `failed` status or similar.)
-
 Example:
 ```json
 {
