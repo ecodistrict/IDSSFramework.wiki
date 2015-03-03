@@ -105,7 +105,7 @@ JSON object with the following properties:
 | `method` | `"startModel"` | **yes** |
 | `type` | `"response"` | **yes** |
 | `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#selectmodel-request).
+| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#startmodel-request).
 | `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
 | `status` | `"processing"` or `"success"` | **yes** |
 
