@@ -141,7 +141,7 @@ The value sent back to the module will bethe `value` string of the selected opti
 | ---- | ---------------- | :------: | ----- |
 | type | `"select"` | **yes** |
 | label | [string](#json-literals) | **yes** |
-| options | list of objects with required properties `value` and `label`, both strings | **yes** |
+| options | list of objects with required properties `value` and `label`, both strings | **yes** | E.g. `[{"value": "fruit-1", "label": "Banana"}, {"value": "fruit-2", "label": "Apple"}]`
 | order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
 | value | [string](#json-literals), `null` | no | If not null, must be a string equal to the `value` of one of the options. See example below. |
 
