@@ -20,7 +20,7 @@ For example, a module can define an input specification like this:
 }
 ```
 
-An example of input data to expect would then be something like
+An example of input data to expect in return would then be something like
 ```json
 {
   "name": "Sally",
