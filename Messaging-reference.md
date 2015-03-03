@@ -31,8 +31,8 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"getModels"` | **yes** |
-| `type` | `"request"` | **yes** |
+| method | `"getModels"` | **yes** |
+| type | `"request"` | **yes** |
 
 ### `getModels` response
 
@@ -42,12 +42,12 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"getModels"` | **yes** |
-| `type` | `"response"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** | Should be unique as it identifies the module. |
-| `name` | [string](#json-literals) | **yes** | Name of the module.
-| `description` | [string](#json-literals) | **yes** | Description of the module.
-| `kpiList` | array of KPI ids (must be [web-friendly strings](#web-friendly-strings)) | **yes** |
+| method | `"getModels"` | **yes** |
+| type | `"response"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** | Should be unique as it identifies the module. |
+| name | [string](#json-literals) | **yes** | Name of the module.
+| description | [string](#json-literals) | **yes** | Description of the module.
+| kpilIst | array of KPI ids (must be [web-friendly strings](#web-friendly-strings)) | **yes** |
 
 ### `selectModel` request
 
@@ -57,11 +57,11 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"selectModel"` | **yes** |
-| `type` | `"request"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking.
-| `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
+| method | `"selectModel"` | **yes** |
+| type | `"request"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| variantiD | [string](#json-literals) | **yes** | Used by dashboard for tracking.
+| kpiiD | [web-friendly string](#web-friendly-strings) | **yes** |
 
 
 ### `selectModel` response
@@ -72,12 +72,12 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"selectModel"` | **yes** |
-| `type` | `"response"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`selectModel` request](#selectmodel-request).
-| `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `inputSpecification` | [input specification JSON object](Input-specifications) | **yes** |
+| method | `"selectModel"` | **yes** |
+| type | `"response"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| variantiD | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`selectModel` request](#selectmodel-request).
+| kpiiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| inputsPecification | [input specification JSON object](Input-specifications) | **yes** |
 
 ### `startModel` request
 
@@ -87,12 +87,12 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"startModel"` | **yes** |
-| `type` | `"request"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking.
-| `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `inputData` | JSON object with input data | **yes** | Corresponding to the `inputSpecification` previously received from the module. See [[Input specifications]] and [[Basic conversation example]]. |
+| method | `"startModel"` | **yes** |
+| type | `"request"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| variantiD | [string](#json-literals) | **yes** | Used by dashboard for tracking.
+| kpiiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| inputdAta | JSON object with input data | **yes** | Corresponding to the `inputSpecification` previously received from the module. See [[Input specifications]] and [[Basic conversation example]]. |
 
 ### `startModel` response
 
@@ -102,12 +102,12 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"startModel"` | **yes** |
-| `type` | `"response"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#startmodel-request).
-| `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `status` | `"processing"` or `"success"` | **yes** |
+| method | `"startModel"` | **yes** |
+| type | `"response"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| variantiD | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#startmodel-request).
+| kpiiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| status | `"processing"` or `"success"` | **yes** |
 
 ### `modelResult` message
 
@@ -117,9 +117,9 @@ JSON object with the following properties:
 
 | Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `method` | `"startModel"` | **yes** |
-| `type` | `"result"` | **yes** |
-| `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#selectmodel-request).
-| `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `outputs` | array of objects | **yes** | See [[Basic conversation example]].
+| method | `"startModel"` | **yes** |
+| type | `"result"` | **yes** |
+| moduleiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| variantiD | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#selectmodel-request).
+| kpiiD | [web-friendly string](#web-friendly-strings) | **yes** |
+| outputs | array of objects | **yes** | See [[Basic conversation example]].
