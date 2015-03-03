@@ -6,8 +6,6 @@ An input specification is a JSON array containing zero or more inputs as defined
 
 An input specification is a JSON object with key-value pairs. The keys identify inputs and the corresponding values define what sort of input it is.
 
-There is one important rule about the keys: They must be [web-friendly strings](Messaging-reference#web-friendly-strings).
-
 For example, a module can define an input specification like this:
 ```json
 {
@@ -27,6 +25,39 @@ An example of input data to expect would then be something like
 {
   "name": "Sally",
   "shoe-size": 42
+}
+```
+
+### Valid keys
+
+There is one important rule about the keys: They must be [web-friendly strings](Messaging-reference#web-friendly-strings).
+
+**Keys in nested inputs:** Non-atomic inputs like [`inputGroup`](#input-group) and [`list`](#input-list) contain other inputs. In such cases, it is perfectly fine to have the same key as somewhere else in the input specification, just as long as each key is unique to the object it sits in. Maybe it's easiest to understand through an example:
+
+```json
+{
+  "name": {
+    "type": "text",
+    "label": "Parent name"
+  },
+  "age": {
+    "type": "number",
+    "label": "Parent age"
+  },
+  "child": {
+    "type": "list",
+    "label": "Children",
+    "inputs": {
+      "name": {
+        "type": "text",
+        "label": "Child name"
+      },
+      "age": {
+        "type": "number",
+        "label": "Child age"
+      }
+    }
+  }
 }
 ```
 
@@ -52,7 +83,7 @@ So let's say you have a few inputs and you don't care about their order, except 
 {
   "name": { "type": "text", "label": "Name", "order": -1 },
   "shoe-size": { "type": "number", "label": "Shoe size" },
-  "shoe-brand": { "type": "text", "label": "Brand" },
+  "shoe-brand": { "type": "text", "label": "Shoe brand" },
 }
 ```
 
@@ -82,36 +113,42 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 
 
 ### Select input
-Renders as a drop-down list (HTML `<select>` tag). The value sent back to the module will be the `key` string of the selected option.
+Renders as a drop-down list (HTML `<select>` tag).
+
+**Note**: The definition is very similar to the HTML element, so the documentation of [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) and [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option) at MDN may be helpful.
+
+The value sent back to the module will bethe `value` string of the selected option, if any 
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `type` | `"select"` | **yes** |
 | `label` | [string](#json-literals) | **yes** |
+| `options` | list of objects with required properties `value` and `label`, both strings | **yes** |
 | `order` | [number]json-literals) or `null` | no | [[Input order]] |
-| `options` | list of objects with required properties `key` and `label`, both strings | **yes** | `key` should be a string and unique to the input
-| `value` | [string](#json-literals), `null` | no | If not null, must be a string equal to the `key` of one of the options. See example below. |
+| `value` | [string](#json-literals), `null` | no | If not null, must be a string equal to the `value` of one of the options. See example below. |
 
 Example:
 ```json
 {
-  "label": "Cheese type",
-  "type": "select",
-  "value": "brie-cheese",
-  "options": [
-    {
-      "value": "alp-cheese",
-      "label": "Alpk\u00e4se"
-    },
-    {
-      "value": "edam-cheese",
-      "label": "Edammer"
-    },
-    {
-      "value": "brie-cheese",
-      "label": "Brie"
-    }
-  ]
+  "cheese-type": {
+    "label": "Cheese type",
+    "type": "select",
+    "value": "brie-cheese",
+    "options": [
+      {
+        "value": "alp-cheese",
+        "label": "Alpk\u00e4se"
+      },
+      {
+        "value": "edam-cheese",
+        "label": "Edammer"
+      },
+      {
+        "value": "brie-cheese",
+        "label": "Brie"
+      }
+    ]
+  }
 }
 ```
 
@@ -189,19 +226,17 @@ Example:
   "list-of-people": {
     "type": "list",
     "label": "Add people and their shoe sizes",
-    "inputs": [
-      {
-        "key": "name",
+    "inputs": {
+      "name": {
         "type": "text",
         "label": "Name"
       },
-      {
-        "value": 42,
-        "key": "shoe-size",
+      "shoe-size": {
         "type": "number",
-        "label": "Shoe size"
+        "label": "Shoe size",
+        "value": 42
       }
-    ]
+    }
   }
 }
 ```
