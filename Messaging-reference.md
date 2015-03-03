@@ -122,4 +122,4 @@ JSON object with the following properties:
 | `moduleId` | [web-friendly string](#web-friendly-strings) | **yes** |
 | `variantId` | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModel` request](#selectmodel-request).
 | `kpiId` | [web-friendly string](#web-friendly-strings) | **yes** |
-| `outputs` | JSON array with JSON objects | **yes** | See [[Basic conversation example]].
+| `outputs` | array of objects | **yes** | See [[Basic conversation example]].
