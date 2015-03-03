@@ -6,7 +6,7 @@ This is a really dry summary of the messages we send. You may also want to read 
 
 ## Web-friendly strings
 
-In almost every message, there are strings used as id (usually named `moduleId`, `kpiId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
+In almost every message, there are strings used as identifier (usually named `moduleId`, `kpiId`, etc). These should in all cases be [valid CSS2 identifiers](http://www.w3.org/TR/CSS21/grammar.html#scanner) AND [valid HTML4 identifiers](http://www.w3.org/TR/html4/types.html#type-id), because they are used in the dashboard web application to form CSS class names, HTML tag attributes, etc.
 
 The same rule holds for the keys used in [[Input specifications]].
 
