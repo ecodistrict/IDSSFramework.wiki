@@ -32,7 +32,7 @@ An example of input data to expect in return would then be something like
 
 There is one important rule about the keys: They must be [web-friendly strings](Messaging-reference#web-friendly-strings).
 
-**Keys in nested inputs:** Non-atomic inputs like [`inputGroup`](#input-group) and [`list`](#input-list) contain other inputs. In such cases, it is perfectly fine to have the same key as somewhere else in the input specification, just as long as each key is unique to the object it sits in. Maybe it's easiest to understand through an example:
+**Keys in nested inputs:** Non-atomic inputs like [`inputGroup`](#input-group) and [`list`](#input-list) contain other inputs. In such cases, it is perfectly fine to use a key several times in the input specification, just as long as each key is unique to the object it sits in. Maybe it's easiest to understand through an example:
 
 ```json
 {
