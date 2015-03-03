@@ -76,16 +76,15 @@ Example:
   "moduleId": "foo-bar_cheese-model-v1-0",
   "kpiId": "cheese-taste-kpi",
   "variantId": "503f191e8fcc19729de860ea",
-  "inputSpecification": [
-    {
+  "inputSpecification": {
+    "age": {
       "key": "age",
       "label": "Age",
       "min": 0,
       "type": "number",
       "unit": "years"
     },
-    {
-      "key": "cheese-type",
+    "cheese-type": {
       "label": "Cheese type",
       "type": "select",
       "value": "brie-cheese",
@@ -104,7 +103,7 @@ Example:
         }
       ]
     }
-  ]
+  }
 }
 ```
 
