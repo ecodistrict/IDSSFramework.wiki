@@ -115,7 +115,7 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 | ---- | ---------------- | :------: | ----- |
 | `type` | `"number"` | **yes** |
 | `label` | [string](#json-literals) | **yes** |
-| `order` | [number]json-literals) or `null` | no | [[Input order]] |
+| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
 | `value` | [number](#json-literals) or `null` | no | Default value. |
 | `unit` | [string](#json-literals) or `null` | no | Unit of measurement. |
 | `min` | [number](#json-literals) or `null` | no | Minimal allowed value. Default: no limit. |
@@ -126,7 +126,7 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 | ---- | ---------------- | :------: | ----- |
 | `type` | `"text"` | **yes** |
 | `label` | [string](#json-literals) | **yes** |
-| `order` | [number]json-literals) or `null` | no | [[Input order]] |
+| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
 | `value` | [string](#json-literals), `null` | no | Default value. |
 
 
@@ -142,7 +142,7 @@ The value sent back to the module will bethe `value` string of the selected opti
 | `type` | `"select"` | **yes** |
 | `label` | [string](#json-literals) | **yes** |
 | `options` | list of objects with required properties `value` and `label`, both strings | **yes** |
-| `order` | [number]json-literals) or `null` | no | [[Input order]] |
+| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
 | `value` | [string](#json-literals), `null` | no | If not null, must be a string equal to the `value` of one of the options. See example below. |
 
 Example:
@@ -175,7 +175,7 @@ Example:
 | ---- | ---------------- | :------: | ----- |
 | `type` | `"checkbox"` | **yes** |
 | `label` | [string](#json-literals) | **yes** |
-| `order` | [number]json-literals) or `null` | no | [[Input order]] |
+| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
 | `value` | [boolean](#json-literals), `null` | no | Checked? Default: `False`.|
 
 ## Non-atomic inputs
@@ -189,7 +189,7 @@ An ordered, labeled list of inputs. This is typically used to structure the inpu
 | ---- | ---------------- | :------: | ----- |
 | `type` | `"inputGroup"` | **yes** |
 | `label` | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
-| `order` | [number]json-literals) or `null` | no | [[Input order]] |
+| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
 | `inputs` | list of inputs, atomic or non-atomic | **yes** |
 
 Example:
