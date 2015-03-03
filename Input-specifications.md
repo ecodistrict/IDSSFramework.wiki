@@ -61,6 +61,24 @@ There is one important rule about the keys: They must be [web-friendly strings](
 }
 ```
 
+An example of data that could be returned:
+```json
+{
+  "name": "Tatsuo",
+  "age": 35,
+  "children": [
+    {
+      "name": "Satsuki",
+      "age": 11
+    },
+    {
+      "name": "Mei",
+      "age": 4
+    }
+  ]
+}
+```
+
 ### JSON literals
 
 Just a note: When we write number, string, and boolean below, we mean the JSON literals.
