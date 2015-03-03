@@ -29,7 +29,7 @@ See the [JSON specification](http://json.org/) for more details.
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"getModels"` | **yes** |
 | `type` | `"request"` | **yes** |
@@ -40,7 +40,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"getModels"` | **yes** |
 | `type` | `"response"` | **yes** |
@@ -55,7 +55,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"selectModel"` | **yes** |
 | `type` | `"request"` | **yes** |
@@ -70,7 +70,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"selectModel"` | **yes** |
 | `type` | `"response"` | **yes** |
@@ -85,7 +85,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"startModel"` | **yes** |
 | `type` | `"request"` | **yes** |
@@ -100,7 +100,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"startModel"` | **yes** |
 | `type` | `"response"` | **yes** |
@@ -115,7 +115,7 @@ JSON object with the following properties:
 
 JSON object with the following properties:
 
-| Name | Allowed value(s) | Required | Notes |
+| Key  | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | `method` | `"startModel"` | **yes** |
 | `type` | `"result"` | **yes** |
