@@ -113,21 +113,21 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 ### Number input
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"number"` | **yes** |
-| `label` | [string](#json-literals) | **yes** |
-| `order` | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
-| `value` | [number](#json-literals) or `null` | no | Default value. |
-| `unit` | [string](#json-literals) or `null` | no | Unit of measurement. |
-| `min` | [number](#json-literals) or `null` | no | Minimal allowed value. Default: no limit. |
-| `max` | [number](#json-literals) or `null` | no | Maximal allowed value. Default: no limit. |
+| type | `"number"` | **yes** |
+| label | [string](#json-literals) | **yes** |
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
+| value | [number](#json-literals) or `null` | no | Default value. |
+| unit | [string](#json-literals) or `null` | no | Unit of measurement. |
+| min | [number](#json-literals) or `null` | no | Minimal allowed value. Default: no limit. |
+| max | [number](#json-literals) or `null` | no | Maximal allowed value. Default: no limit. |
 
 ### Text input
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"text"` | **yes** |
-| `label` | [string](#json-literals) | **yes** |
-| `order` | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
-| `value` | [string](#json-literals), `null` | no | Default value. |
+| type | `"text"` | **yes** |
+| label | [string](#json-literals) | **yes** |
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
+| value | [string](#json-literals), `null` | no | Default value. |
 
 
 ### Select input
@@ -139,11 +139,11 @@ The value sent back to the module will bethe `value` string of the selected opti
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"select"` | **yes** |
-| `label` | [string](#json-literals) | **yes** |
-| `options` | list of objects with required properties `value` and `label`, both strings | **yes** |
-| `order` | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
-| `value` | [string](#json-literals), `null` | no | If not null, must be a string equal to the `value` of one of the options. See example below. |
+| type | `"select"` | **yes** |
+| label | [string](#json-literals) | **yes** |
+| options | list of objects with required properties `value` and `label`, both strings | **yes** |
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
+| value | [string](#json-literals), `null` | no | If not null, must be a string equal to the `value` of one of the options. See example below. |
 
 Example:
 ```json
@@ -173,10 +173,10 @@ Example:
 ### Checkbox input
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"checkbox"` | **yes** |
-| `label` | [string](#json-literals) | **yes** |
-| `order` | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
-| `value` | [boolean](#json-literals), `null` | no | Checked? Default: `False`.|
+| type | `"checkbox"` | **yes** |
+| label | [string](#json-literals) | **yes** |
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
+| value | [boolean](#json-literals), `null` | no | Checked? Default: `False`.|
 
 ## Non-atomic inputs
 
@@ -187,10 +187,10 @@ An ordered, labeled list of inputs. This is typically used to structure the inpu
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"inputGroup"` | **yes** |
-| `label` | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
-| `order` | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
-| `inputs` | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
+| type | `"inputGroup"` | **yes** |
+| label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| order | [number]json-literals) or `null` | no | Read about [input order](#input-order) |
+| inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
 
 Example:
 ```json
@@ -232,10 +232,10 @@ The value returned for this input is a list of objects, each one with the key-va
 
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
-| `type` | `"list"` | **yes** |
-| `key` | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
-| `label` | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
-| `inputs` | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
+| type | `"list"` | **yes** |
+| key | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
+| label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
 
 Example:
 
