@@ -133,7 +133,7 @@ Atomic inputs are "atomic" in the sense that they do not contain other inputs. T
 ### Select input
 Renders as a drop-down list (HTML `<select>` tag).
 
-**Note**: The definition is very similar to the HTML element, so the documentation of [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) and [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option) at MDN may be helpful.
+**Note**: The definition is rather similar to the HTML element, so the documentation of [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) and [`<option>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option) at MDN may be helpful.
 
 The value sent back to the module will bethe `value` string of the selected option, if any 
 
