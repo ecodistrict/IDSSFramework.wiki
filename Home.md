@@ -1,3 +1,5 @@
+# Module-Dashboard communication in ECODISTR-ICT
+
 ## Getting started
 
 * Learn [how to send messages](How-to-send-messages) between modules and the dashboard.
