@@ -44,7 +44,7 @@ There is one important rule about the keys: They must be [web-friendly strings](
     "type": "number",
     "label": "Parent age"
   },
-  "child": {
+  "children": {
     "type": "list",
     "label": "Children",
     "inputs": {
