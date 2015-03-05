@@ -198,19 +198,17 @@ Example:
  "personal-data": {
     "type": "inputGroup",
     "label": "Personal data",
-    "inputs": [
-      {
-        "key": "name",
+    "inputs": {
+      "name": {
         "type": "text",
         "label": "Your name"
       },
-      {
+      "shoe-size": {
         "value": 42,
-        "key": "shoe-size",
         "type": "number",
         "label": "Your shoe size"
       }
-    ]
+    }
   }
 }
 ```
