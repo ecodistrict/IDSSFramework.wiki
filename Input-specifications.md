@@ -1,6 +1,6 @@
-Each module defines an input specification for each KPI it delivers. It is returned in the `selectModel` response to inform the dashboard what input the module is requesting to compute a KPI.
+Each module defines an input specification for each KPI it delivers. It is returned in the `selectModule` response to inform the dashboard what input the module is requesting to compute a KPI.
 
-An input specification is a JSON array containing zero or more inputs as defined below. See the [conversation example](Basic-conversation-example#selectmodel-response) for a simple example.
+An input specification is a JSON array containing zero or more inputs as defined below. See the [conversation example](Basic-conversation-example#selectmodule-response) for a simple example.
 
 ## How to format the specification
 
