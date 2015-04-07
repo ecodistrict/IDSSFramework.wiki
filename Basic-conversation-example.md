@@ -130,8 +130,11 @@ Example:
 
 ### `startModule` response
 Sent by a module to inform the dashboard of its status after a `startModule` request. Several responses may be sent to the same request. So far we have defined two statuses:
-* `processing`, sent immediately to acknowledge the `startModule` request and say "I'm working on it", and
-* `success`, sent when the KPI calculation has been successfully finished.
+* `processing`, sent immediately to acknowledge the `startModule` request and say "I'm working on it",
+* `success`, sent when the KPI calculation has been successfully finished, and
+* `failed`, sent if the KPI calculation has failed.
+
+The `startModule` response can optionally contain an `info` property, a string with additional info to the end user.
 
 Example:
 ```json
@@ -144,6 +147,19 @@ Example:
   "status": "processing"
 }
 ```
+
+```json
+{
+  "type": "response",
+  "method": "startModule",
+  "moduleId": "foo-bar_cheese-module-v1-0",
+  "variantId": "503f191e8fcc19729de860ea",
+  "kpiId": "cheese-taste-kpi",
+  "status": "failed",
+  "info": "This cheese is so lousy I won't even respond!"
+}
+```
+
 
 ### `moduleResult` message
 This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModule` response with `success` status and one or more `moduleResult` messages.
