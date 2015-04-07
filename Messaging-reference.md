@@ -107,7 +107,8 @@ JSON object with the following properties:
 | moduleId | [web-friendly string](#web-friendly-strings) | **yes** |
 | variantId | [string](#json-literals) | **yes** | Used by dashboard for tracking. Return the same value received in the [`startModule` request](#startmodule-request).
 | kpiId | [web-friendly string](#web-friendly-strings) | **yes** |
-| status | `"processing"` or `"success"` | **yes** |
+| status | `"processing"`, `"success"`, `"failed"` | **yes** |
+| info | [string](#json-literals) | no | |
 
 ### `moduleResult` message
 
