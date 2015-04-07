@@ -7,26 +7,26 @@ You may also be interested in
 * [The full specification of message types](Messaging-reference)
 * [[Input specifications]]
 
-### `getModels` request
-The `getModels` request is sent by the dashboard to gather a list of connected modules. It looks like this:
+### `getModules` request
+The `getModules` request is sent by the dashboard to gather a list of connected modules. It looks like this:
 
 ```json
 {
-  "method": "getModels",
+  "method": "getModules",
   "type": "request"
 }
 ```
 
-### `getModels` response
-In response to the `getModels` request, all connected modules are expected to tell the dashboard about themselves. The response can look something like this:
+### `getModules` response
+In response to the `getModules` request, all connected modules are expected to tell the dashboard about themselves. The response can look something like this:
 
 ```json
 {
-  "method": "getModels",
+  "method": "getModules",
   "type": "response",
-  "moduleId": "foo-bar_cheese-model-v1-0",
-  "name": "Cheese Model",
-  "description": "A model to assess cheese quality.",
+  "moduleId": "foo-bar_cheese-module-v1-0",
+  "name": "Cheese Module",
+  "description": "A module to assess cheese quality.",
   "kpiList": [
     "cheese-taste-kpi",
     "cheese-price-kpi"
@@ -40,40 +40,40 @@ Some notes:
 * `kpiList` is a list of ids of KPIs the module can compute. It must be a list even if the module only computes one KPI. In other words, **do this**: `"kpiList": ["cheese-price-kpi"]` and **don't do** `"kpiList": "cheese-price-kpi"`.
 * Another note on `kpiList`: The items in the list are ids, so they must be [web-friendly strings](Messaging-reference#web-friendly-strings).
 
-### `selectModel` request
-Sent by the dashboard when the end user picks a model to compute a KPI. First an example:
+### `selectModule` request
+Sent by the dashboard when the end user picks a module to compute a KPI. First an example:
 
 ```json
 {
   "type": "request",
-  "method": "selectModel",
-  "moduleId": "foo-bar_cheese-model-v1-0",
+  "method": "selectModule",
+  "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
   "kpiId": "cheese-taste-kpi"
 }
 ```
 
 Notes:
-* `kpiId` is the id of the KPI to compute (surprise). Note that it's in singular: If one model is selected to compute several different KPIs, the dashboard sends a separate `selectModel` request for each KPI.
-* `moduleId` is the id previously stated in the `getModels` response. Only the module with that moduleId is expected to respond.
+* `kpiId` is the id of the KPI to compute (surprise). Note that it's in singular: If one module is selected to compute several different KPIs, the dashboard sends a separate `selectModule` request for each KPI.
+* `moduleId` is the id previously stated in the `getModules` response. Only the module with that moduleId is expected to respond.
 * `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
-### `selectModel` response
+### `selectModule` response
 Sent by a module to inform the dashboard what inputs are needed to compute the KPI.
 
 Notes:
-* `moduleId` indicates which module is selected. Only that model should respond to the request, of course.
+* `moduleId` indicates which module is selected. Only that module should respond to the request, of course.
 * `inputSpecification` is an [input specification](Input-specifications), stating what inputs are needed to compute the KPI.
-* Note again that `kpiId` is in singular. A `selectModel` request/response is for one KPI only, and the module may of course return a different `inputSpecification` for each KPI it delivers.
-* `variantId` is the same string received in the `selectModel` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
+* Note again that `kpiId` is in singular. A `selectModule` request/response is for one KPI only, and the module may of course return a different `inputSpecification` for each KPI it delivers.
+* `variantId` is the same string received in the `selectModule` request used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
 
 Example:
 
 ```json
 {
-  "method": "selectModel",
+  "method": "selectModule",
   "type": "response",
-  "moduleId": "foo-bar_cheese-model-v1-0",
+  "moduleId": "foo-bar_cheese-module-v1-0",
   "kpiId": "cheese-taste-kpi",
   "variantId": "503f191e8fcc19729de860ea",
   "inputSpecification": {
@@ -106,19 +106,19 @@ Example:
 }
 ```
 
-### `startModel` request
+### `startModule` request
 Sent by the dashboard to ask a module to start calculating some KPI.
 
 Notes:
-* The structure of the `inputData` variable is defined by the `inputSpecification`. See the [`selectModel` response example](#selectmodel-response) above, or [read all the details about `inputSpecification` and `inputData` here](Input-specifications).
-* The other items in this request are identical to the [`selectModel` request example above](#selectmodel-request).
+* The structure of the `inputData` variable is defined by the `inputSpecification`. See the [`selectModule` response example](#selectmodule-response) above, or [read all the details about `inputSpecification` and `inputData` here](Input-specifications).
+* The other items in this request are identical to the [`selectModule` request example above](#selectmodule-request).
 
 Example:
 ```json
 {
   "type": "request",
-  "method": "startModel",
-  "moduleId": "foo-bar_cheese-model-v1-0",
+  "method": "startModule",
+  "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
   "kpiId": "cheese-taste-kpi",
   "inputData": {
@@ -128,25 +128,25 @@ Example:
 }
 ```
 
-### `startModel` response
-Sent by a module to inform the dashboard of its status after a `startModel` request. Several responses may be sent to the same request. So far we have defined two statuses:
-* `processing`, sent immediately to acknowledge the `startModel` request and say "I'm working on it", and
+### `startModule` response
+Sent by a module to inform the dashboard of its status after a `startModule` request. Several responses may be sent to the same request. So far we have defined two statuses:
+* `processing`, sent immediately to acknowledge the `startModule` request and say "I'm working on it", and
 * `success`, sent when the KPI calculation has been successfully finished.
 
 Example:
 ```json
 {
   "type": "response",
-  "method": "startModel",
-  "moduleId": "foo-bar_cheese-model-v1-0",
+  "method": "startModule",
+  "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
   "kpiId": "cheese-taste-kpi",
   "status": "processing"
 }
 ```
 
-### `modelResult` message
-This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModel` response with `success` status and one or more `modelResult` messages.
+### `moduleResult` message
+This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModule` response with `success` status and one or more `moduleResult` messages.
 
 Notes:
 * The `outputs` variable is always a list, even if there is only one item to output.
@@ -155,9 +155,9 @@ Notes:
 Example:
 ```json
 {
-  "method": "modelResult",
+  "method": "moduleResult",
   "type": "result",
-  "moduleId": "foo-bar_cheese-model-v1-0",
+  "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
   "kpiId": "cheese-taste-kpi",
   "outputs": [
