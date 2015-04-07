@@ -136,7 +136,7 @@ Sent by a module to inform the dashboard of its status after a `startModule` req
 
 The `startModule` response can optionally contain an `info` property, a string with additional info to the end user.
 
-Example:
+Example `processing`:
 ```json
 {
   "type": "response",
@@ -148,6 +148,7 @@ Example:
 }
 ```
 
+Example `failed`:
 ```json
 {
   "type": "response",
