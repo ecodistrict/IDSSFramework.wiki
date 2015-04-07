@@ -17,7 +17,7 @@ m = c.subscribe('modules') # listen to 'ecodistrict.modules'
 We have so far defined two events, `modules` and `dashboard`.
 
 * The dashboard sends things to modules on the `modules` event, so modules must subscribe to it.
-* Models sends things to the dashboard on the `dashboard` event, so the dashboard must subscribe to that.
+* Modules sends things to the dashboard on the `dashboard` event, so the dashboard must subscribe to that.
 
 Easy as pie!
 
@@ -28,7 +28,7 @@ By default, messages are sent as IMB events of the kind `ekNormalEvent`. The pay
 # Python 3 code (strings are unicode objects!)
 
 modules = client.publish('modules')
-message = '{"type": "request", "method": "getModels"}' 
+message = '{"type": "request", "method": "getModules"}' 
 payload = imb.encode_string(message)
 modules.signal_event(imb.ekNormalEvent, payload)
 ```
