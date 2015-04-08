@@ -1,4 +1,4 @@
-This is a dry summary of the messages we send. You may also want to read a [[Basic conversation example]].
+This is a summary of the messages we send. You may also want to read a [[Basic conversation example]].
 
 ### Web-friendly strings
 
@@ -16,7 +16,7 @@ In conclusion, id and key strings should start with a lowercase letter `[a-z]` a
 
 When we write number, string, and boolean below, we mean the JSON literals.
 * Valid numbers are for example `0`, `1000`, `-3.14` and `.5`.
-* Valid boolean literals are `True` and `False`.
+* Valid boolean literals are `true` and `false`.
 * Valid strings are for example `"aoeu"` and `"10\u00b2 \u00b5m"` ("10² µm").
 
 See the [JSON specification](http://json.org/) for more details.
