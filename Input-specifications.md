@@ -83,7 +83,7 @@ An example of data that could be returned:
 
 Just a note: When we write number, string, and boolean below, we mean the JSON literals.
 * Valid numbers are for example `0`, `1000`, `-3.14` and `.5`.
-* Valid boolean literals are `True` and `False`.
+* Valid boolean literals are `true` and `false`.
 * Valid strings are for example `"aoeu"` and `"10\u00b2 \u00b5m"` ("10² µm").
 
 See the [JSON specification](http://json.org/) for more details.
