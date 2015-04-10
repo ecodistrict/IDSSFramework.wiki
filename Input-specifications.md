@@ -232,6 +232,7 @@ The value returned for this input is a list of objects, each one with the key-va
 | ---- | ---------------- | :------: | ----- |
 | type | `"list"` | **yes** |
 | label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
 | inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
 
 Example:
