@@ -231,7 +231,6 @@ The value returned for this input is a list of objects, each one with the key-va
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | type | `"list"` | **yes** |
-| key | [key string](Messaging-reference#valid-identity-and-key-strings) | **yes** | Key string used to identify the input |
 | label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
 | inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
 
