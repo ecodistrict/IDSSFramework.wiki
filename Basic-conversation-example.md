@@ -134,6 +134,8 @@ Sent by a module to inform the dashboard of its status after a `startModule` req
 * `success`, sent when the KPI calculation has been successfully finished, and
 * `failed`, sent if the KPI calculation has failed.
 
+Note: The preferred usage of the status messages is to let the `moduleResult` return the `success` status so that the final result and status will be shown in sync in the dashboard.
+
 The `startModule` response can optionally contain an `info` property, a string with additional info to the end user.
 
 Example `processing`:
@@ -163,7 +165,7 @@ Example `failed`:
 
 
 ### `moduleResult` message
-This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. Note that the dashboard is expecting BOTH a `startModule` response with `success` status and one or more `moduleResult` messages.
+This message is sent by modules to the dashboard after successful calculation of a KPI to report the KPI value and any other results. A status value should always exist in the `moduleResult` message even though `startModule` can be used to send several status updates to the dashboard. The preferred way to use the status notifications is to use `startModule` responses for progress and finally a `moduleResult` message with a `success` status. In this way the previous problem is solved where the status appears in the dashboard before the KPI result.
 
 Notes:
 * The `outputs` variable is always a list, even if there is only one item to output.
@@ -177,6 +179,7 @@ Example:
   "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
   "kpiId": "cheese-taste-kpi",
+  "status": "success",
   "outputs": [
     {
       "type": "kpi",
