@@ -224,6 +224,8 @@ Example of returned data:
 ```
 
 ### Input list
+Note: The input list has been deprecated and is disabled in current version of dashboard. If you think its useful feel free to submit a feature request.
+
 The input list is used when you want to allow an arbitrary number of identically structured inputs, for example letting the end user specify a list of similar objects. The list is empty at the outset, and the end user can then add items to the list.
 
 The value returned for this input is a list of objects, each one with the key-value pairs defined in the `inputs` property.
