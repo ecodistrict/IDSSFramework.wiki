@@ -283,9 +283,8 @@ The returned value is the geojson data nested in the `startModule` message.
 | Name | Allowed value(s) | Required | Notes |
 | ---- | ---------------- | :------: | ----- |
 | type | `"geojson"` | **yes** |
-| label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
-| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
-| inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
+| label | [string](#json-literals) | no | Rendered as a headline for the map.
+| inputs | object with atomic key-input pairs | no | This defaults setting for the desired properties if they do not exist in the feature from the original geojson file
 
 Example:
 
