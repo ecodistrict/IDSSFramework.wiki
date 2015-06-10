@@ -274,3 +274,89 @@ Example of returned data:
   ]
 }
 ```
+
+### Geojson
+The geojson input is the preferred way to handle several similar objects in the same request, for example buildings or any other object representable by points, lines or polygons. The geojson input displays a map with an upload file functionality and gives the user a way to preview the geojson data and edit the properties of the features on the map.
+
+The returned value is the geojson data nested in the `startModule` message.
+
+| Name | Allowed value(s) | Required | Notes |
+| ---- | ---------------- | :------: | ----- |
+| type | `"geojson"` | **yes** |
+| label | [string](#json-literals) | **yes** | Rendered as a headline for all the inputs in the group.
+| order | [number](#json-literals) or `null` | no | Read about [input order](#input-order) |
+| inputs | object with key-input pairs (inputs may be atomic or non-atomic) | **yes** |
+
+Example:
+
+```json
+"buildings": {
+  "type": "geojson",
+  "geometryObject": "polygon",
+  "label": "Define buildings with GeoJSON polygon geometries",
+  "inputs": {
+    "num-storeys": {
+      "type": "number",
+      "label": "Number of storeys",
+      "min": 1,
+      "max": 10,
+      "value": 3
+    },
+    "glazing": {
+        "type": "number",
+        "label": "Glazing area",
+        "unit": "%",
+        "min": 1,
+        "max": 100,
+        "value": 40
+    }, 
+    "year-of-construction": {
+        "type": "number",
+        "label": "Year of construction",
+        "min": 1400,
+        "max": 2100,
+        "value": 1930
+    }, 
+    "usage": {
+        "type": "select",
+        "options": [{
+          "value": "detached",
+          "label": "Detached house"
+        }, {
+          "value": "block-of-flats",
+          "label": "Block of flats"
+        }, {
+          "value": "office",
+          "label": "Office"
+        }],
+        "label": "Usage",
+        "value": "block-of-flats"
+    }, 
+    "building-type": {
+        "type": "select",
+        "options": [{
+          "value": "concrete",
+          "label": "Concrete"
+        }, {
+          "value": "wood",
+          "label": "Wooden"
+        }, {
+          "value": "brick",
+          "label": "Brick"
+        }],
+        "label": "Building type",
+        "value": "wood"
+    }
+  }
+}
+```
+
+Example of returned data:
+```json
+{
+  "buildings": {
+     "type": "geojson",
+     "value": "geojson data"
+   }
+}
+```
