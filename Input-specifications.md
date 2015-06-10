@@ -291,7 +291,6 @@ Example:
 ```json
 "buildings": {
   "type": "geojson",
-  "geometryObject": "polygon",
   "label": "Define buildings with GeoJSON polygon geometries",
   "inputs": {
     "num-storeys": {
