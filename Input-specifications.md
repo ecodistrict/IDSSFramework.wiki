@@ -224,7 +224,7 @@ Example of returned data:
 ```
 
 ### Input list
-Note: The input list has been deprecated and is disabled in current version of dashboard. If you think its useful feel free to submit a feature request.
+**Note: The input list has been deprecated and is disabled in current version of dashboard. If you think its useful feel free to submit a feature request. The preferred option to handle several input objects, for example individual buildings, is to use the `geojson` input where all geometric features become an object in the collection.**
 
 The input list is used when you want to allow an arbitrary number of identically structured inputs, for example letting the end user specify a list of similar objects. The list is empty at the outset, and the end user can then add items to the list.
 
