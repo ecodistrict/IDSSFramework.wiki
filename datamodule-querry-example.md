@@ -46,40 +46,17 @@ NOTE : You're should either use 'element-id-filter' or 'element-type-filter' + '
 Sent by the data module to the dashboard or the module that ask for data.
 The data Module time response will depend on the loading charge and the size of the data requested.
 
-Example processing:
-
-{
-  "type": "response",
-  "method": "startModule",
-  "moduleId": "foo-bar_cheese-module-v1-0",
-  "variantId": "503f191e8fcc19729de860ea",
-  "kpiId": "cheese-taste-kpi",
-  "status": "processing"
-}
-
-Example failed:
-
-{
-  "type": "response",
-  "method": "startModule",
-  "moduleId": "foo-bar_cheese-module-v1-0",
-  "variantId": "503f191e8fcc19729de860ea",
-  "kpiId": "cheese-taste-kpi",
-  "status": "failed",
-  "info": "This cheese is so lousy I won't even respond!"
-}
 ```json
 {
-  "method": "getData",
-  "type": "request",
+  "type": "response",
+  "method": "sendData",
   "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "inputData": 
-  {
-    "element-type-filter": "building",
-    "boundingbox-filter":  [-10.0, -10.0, 10.0, 10.0],
-    "LOD-filter": 0,
-    "properties-Filter": ["yearOfConstruction", "2DGeometry"]
-  }
+  "data" : xxx
 }
 ```
+
+Some notes:
+* `moduleId` is the identity of the module in the IDSS Framework. It must be unique and must be a [web-friendly string](Messaging-reference#web-friendly-strings).
+* `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
+* 'data' is a geoJSON standardized response with all the information asked. See[Valencia building geoJSON example](Valencia-geoJSON-data-example) for more information. 
