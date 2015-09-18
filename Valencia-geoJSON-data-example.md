@@ -2,7 +2,6 @@ Here's an example of geoJSON data exported file. This data will follow the geoJS
 SRS is response in in WGS84.
 
 ``
-{
  "features" : [
   {
    "type" : "Feature",
@@ -35,5 +34,5 @@ SRS is response in in WGS84.
     }
   } 
  ]
-} 
+
 ``
