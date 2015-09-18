@@ -1,6 +1,7 @@
 Here's an example of geoJSON data exported file. This data will follow the geoJSON format specification.
 SRS is response in in WGS84.
 
+''json
 {
  "features" : [
   {
@@ -35,3 +36,4 @@ SRS is response in in WGS84.
   } 
  ]
 } 
+''
