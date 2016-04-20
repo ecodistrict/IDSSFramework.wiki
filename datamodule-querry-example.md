@@ -9,38 +9,24 @@ You may also be interested in
 
 
 ### getData request
-To communicate with the dataModule, you need to subscribe to 'dataModule'
-The `getData` request is sent by the dashboard or a module to querry for json data. It looks like this:
+To communicate with the dataModule, you need to subscribe to 'data' event. The data module will respond to the eventId passed as parameter.
+
+There's 3 way to get data:
+
+Fist, the `getData. Requests are module specific. 
 
 ```json
 {
   "method": "getData",
   "type": "request",
-  "moduleId": "foo-bar_cheese-module-v1-0",
-  "variantId": "503f191e8fcc19729de860ea",
-  "inputData": 
-  {
-    "element-id-filter": ["gmlID1753", "gmlID1752"],
-    "element-type-filter": "building",
-    "boundingbox-filter":  [-10.0, -10.0, 10.0, 10.0],
-    "LOD-filter": 0,
-    "properties-Filter": ["yearOfConstruction", "2DGeometry"]
-  }
+  "userId": "cstb",
+  "caseId": "hovsjo",
+  "variantId": "greenfactoralt2",
+  "moduleId": "Stockholm_Green_Area_Factor",
+  "calculationId": "3",
+  "eventId": "trout"
 }
 ```
-
-Some notes:
-* `moduleId` is the identity of the module in the IDSS Framework. It must be unique and must be a [web-friendly string](Messaging-reference#web-friendly-strings).
-* `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
-* 'inputData' is a filters list of what the module need.
- - 'element-id-filter' is used if you want a specific element data.
- - 'element-type-filter' is the type all elements you will querry. It based on a cityGML format and include, for example : building, road, vegetation. Use "All" if you want to querry all available features.
- - 'boundingbox-filter' is a coordinate filter. It's a rectangle [minX, minY, maxX, maxY] defined in WGS84 (latitude, longitude) format.
- - 'LOD-filter' [optional] means level of details, and could be used to querry specific detailed information. It goes from 0 to 4 and it based on cityGML standard.
- - 'properties-Filter' [optional] is used to querry on or multiple specific properties. You could use all the attributes definied in cityGML (basic and ADE spécification). If a module needs a spécific data not available trhought standard citGML, we could add it in the "EcodistrictADE". Use "2DGeometry" or "3DGeometry" if you also want to querry 2D or 3D geometries. 
-
-NOTE : You're should either use 'element-id-filter' or 'element-type-filter' + 'boundingbox-filter' to avoid confusion. If you using both; you'll received elements data that qualify to one OR the other filter.
-
 
 ### dataModule response
 Sent by the data module to the dashboard or the module that ask for data.
@@ -49,14 +35,14 @@ The data Module time response will depend on the loading charge and the size of 
 ```json
 {
   "type": "response",
-  "method": "sendData",
+  "method": "getData",
+  "userId": "cstb",
   "moduleId": "foo-bar_cheese-module-v1-0",
   "variantId": "503f191e8fcc19729de860ea",
-  "data" : xxx
+  "caseId": "hovsjo",
+  "calculationId": "3",
+  "status": "success",
+  "data": xxx
 }
 ```
 
-Some notes:
-* `moduleId` is the identity of the module in the IDSS Framework. It must be unique and must be a [web-friendly string](Messaging-reference#web-friendly-strings).
-* `variantId` is a string used for identification in the dashboard. It must be returned in the response so the dashboard knows what do with it.
-* 'data' is a geoJSON standardized response with all the information asked. See[Valencia building geoJSON example](Valencia-geoJSON-data-example) for more information. 
