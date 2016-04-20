@@ -74,7 +74,7 @@ You need to subscribe to 'data' event and the answer will be sent as an "eventId
 }
 ```
 
-### getcomplex kpi request
+### get complex kpi request
 You can save or get complex kpi from the dataModule.
 You need to subscribe to 'data' event and the answer will be sent as an "eventId" signal.
 
@@ -91,3 +91,40 @@ You need to subscribe to 'data' event and the answer will be sent as an "eventId
 }
 ```
 
+### get "generic" geoJSON request
+You can save get a geoJSON data from dataModule, that inclu geometries or/and properties.
+You need to subscribe to 'data' event and the answer will be sent as an "eventId" signal.
+
+REQUEST:
+
+```json
+{
+  "moduleId": "dashboard",
+  "variantId": "lcalccalt4b",
+  "caseId": "hovsjo",
+  "userId": "cstb",
+  "method": "getGeojson",
+  "type": "request",
+  "eventId": "trout",
+  "element_type_filter": "building"
+}
+```
+
+"element_type_filter" is the type of feature you wa,t as a result. For now, only building are available. Also note that only the gml_id is added to the response as property.
+
+
+RESPONSE:
+```json
+{
+  "moduleId": "dashboard",
+  "variantId": "greenfactoralt1",
+  "caseId": "hovsjo",
+  "userId": "cstb",
+  "method": "getKpiResult",
+  "kpiId": "change-of-primary-energy-use-per-heated-area",
+  "type": "request",
+  "eventId": "trout",
+  "status": "success",
+  "data": xxx_geoJSON_data_xxx
+}
+```
