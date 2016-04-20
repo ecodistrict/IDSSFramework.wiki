@@ -49,28 +49,26 @@ You need to subscribe to 'data' event and the answer will be sent as an "eventId
 
 ```json
 {
-  {
-        "moduleId": "SP_LCA_v4.0",
-        "variantId": "greenfactoralt1",
-        "caseId": "hovsjo",
-        "userId": "cstb",
-        "eventId": "trout",
-        "kpiId": "change-of-primary-energy-use-per-heated-area",
-        "kpiValueList": [{
+  "moduleId": "SP_LCA_v4.0",
+  "variantId": "greenfactoralt1",
+  "caseId": "hovsjo",
+  "userId": "cstb",
+  "eventId": "trout",
+  "kpiId": "change-of-primary-energy-use-per-heated-area",
+  "kpiValueList": [{
             "type": "building",
             "gml_id": "NAME_ID_000",
             "kpiId": "change-of-primary-energy-use-per-heated-area",
             "kpiValue": -8155771.9535738109
         },
-            {
-                "type": "building",
-                "gml_id": "NAME_ID_001",
-                "kpiId": "change-of-primary-energy-use-per-heated-area",
-                "kpiValue": -9294355.020351842
-            }],
-        "method": "setKpiResult",
-        "type": "request"
-    }
+        {
+            "type": "building",
+            "gml_id": "NAME_ID_001",
+            "kpiId": "change-of-primary-energy-use-per-heated-area",
+            "kpiValue": -9294355.020351842
+        }],
+  "method": "setKpiResult",
+  "type": "request"
 }
 ```
 
